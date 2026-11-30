@@ -1,0 +1,60 @@
+:root {
+  font: 14px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #203431;
+  background: #f5f7f4;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+main { padding: 16px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+h1 { font-size: 19px; margin: 0; }
+h2 { font-size: 15px; margin: 0; }
+p { line-height: 1.5; }
+.muted, footer { color: #56675f; font-size: 12px; }
+
+button {
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 11px;
+  background: #22684f;
+  color: white;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button.quiet { background: #e5ece6; color: #315b49; }
+button:disabled { opacity: .55; cursor: wait; }
+a { color: #21654d; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid #22684f; outline-offset: 2px; }
+
+.popup { width: 470px; }
+#product { margin-top: 12px; }
+#product h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#product p { margin: 3px 0 8px; }
+#status { margin: 10px 0; padding: 8px; border-radius: 6px; background: #e4eee7; }
+#status.error { background: #fff0df; color: #79491c; }
+#toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; }
+#toolbar button { margin-left: auto; }
+#retailerFilter { display: flex; align-items: center; gap: 5px; font-size: 12px; }
+input[type="checkbox"] { accent-color: #22684f; }
+.offer { background: white; border: 1px solid #dce5de; border-radius: 7px; margin-bottom: 5px; }
+.offer-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 7px 9px; cursor: pointer; list-style: none; }
+.offer-summary::-webkit-details-marker { display: none; }
+.offer-summary:hover { background: #edf5ef; }
+.offer-merchant, .offer-price { display: grid; gap: 2px; }
+.offer-merchant strong { overflow-wrap: anywhere; }
+.offer-price { justify-items: end; white-space: nowrap; }
+.offer-price strong::after { content: ' ▾'; color: #52756a; }
+.offer[open] .offer-price strong::after { content: ' ▴'; }
+.offer-detail { border-top: 1px solid #dce5de; padding: 8px 9px; }
+.offer-detail p { margin: 0 0 5px; }
+.offer-detail a + p { margin: 5px 0 0; }
+footer { margin-top: 10px; padding-top: 6px; border-top: 1px solid #dce5de; }
+
+.options main { max-width: 500px; margin: 32px auto; }
+.options label { display: block; margin: 16px 0 5px; font-weight: 650; }
+.options input { width: 100%; padding: 8px; border: 1px solid #b7c8be; border-radius: 6px; font: inherit; }
+.options form button { margin: 12px 4px 0 0; }

@@ -1,0 +1,78 @@
+[
+  {
+    "case": "BIC Maxi assorted 10-pack",
+    "amazon": "https://www.amazon.com/dp/B086R3LFBW",
+    "asin": "B086R3LFBW",
+    "title": "BIC Maxi Pocket Lighters, Dependable, Long-Lasting, 10-Pack, Assorted",
+    "brand": "BIC",
+    "model": "BIC-test",
+    "gtin": "070330659131",
+    "selection": null,
+    "amazonCents": 1349,
+    "retailer": {
+      "name": "The Official BIC Store",
+      "url": "https://www.ebay.com/itm/164148734330",
+      "title": "BIC Pocket Lighters, Fashion Assorted Colors, 10-Pack",
+      "gtin": "0070330659131",
+      "condition": "new",
+      "cents": 1349,
+      "match": "exact",
+      "evidence": "Same UPC after normalization, new condition and 10-count pack.",
+      "shipping": {
+        "zip": "10001",
+        "quantity": 1,
+        "cents": 0,
+        "panel": "Economy Shipping Estimated between Thu, Nov 19 and Tue, Nov 24 to 10001 Shipping: Free shipping"
+      }
+    }
+  },
+  {
+    "case": "Beelink SER5 MAX 24 GB / 500 GB",
+    "amazon": "https://www.amazon.com/dp/B0CFDPLMNM",
+    "asin": "B0CFDPLMNM",
+    "title": "Beelink SER5 MAX Mini PC, AMD Ryzen 7 7735U, 24GB LPDDR5 RAM, 500GB M.2 SSD",
+    "brand": "Beelink",
+    "model": "SER5 MAX",
+    "gtin": "",
+    "selection": "AMD Ryzen 7 7735U/24G+500GB",
+    "amazonCents": 48900,
+    "retailer": {
+      "name": "Best Buy marketplace",
+      "url": "https://www.bestbuy.com/product/beelink-ser5-max-mini-pc-with-amd-ryzen-7-7735u-24gb-lpddr5-ram-1tb-ssd-win-11-pro-pre-installed-black/J3GW9S8Y25",
+      "title": "Beelink SER5 MAX Mini PC With AMD Ryzen 7 7735U, 24GB LPDDR5 RAM, 1TB SSD",
+      "match": "alternative",
+      "evidence": "1 TB in the listing title differs from the selected 500 GB. A matching product family does not establish the exact configuration.",
+      "shipping": null
+    }
+  },
+  {
+    "case": "Red Nerf Vortex Aero Howler",
+    "amazon": "https://www.amazon.com/dp/B08P29SC84",
+    "asin": "B08P29SC84",
+    "title": "NERF Vortex Aero Howler Foam Football",
+    "brand": "NERF",
+    "model": "F2875",
+    "gtin": "025725584611 195166122717",
+    "selection": "Red",
+    "amazonCents": 1247,
+    "retailer": {
+      "name": "Tractor Supply",
+      "url": "https://www.tractorsupply.com/tsc/product/nerf-nerf-vortex-aero-howler-red-82184c2-2461035",
+      "title": "NERF Vortex Aero Howler Red, 82184C2",
+      "model": "82184C2",
+      "match": "uncertain",
+      "evidence": "The red color and product family match. The retailer model is different, and equivalence is unproven. Earlier live Chrome check showed unavailable for delivery to 10001 despite pickup stock.",
+      "shipping": null
+    },
+    "comparisonOffer": {
+      "name": "Lifestyles Sports",
+      "url": "https://lifestylessports.com/products/nerf-vortex-aero-howler-football-red.html",
+      "title": "Nerf Vortex Aero Howler Football (Red)",
+      "gtin": "025725584611",
+      "match": "exact",
+      "cents": 1599,
+      "shipping": null,
+      "evidence": "Same UPC and red selection. The listing states dispatch timing without a destination-specific rate."
+    }
+  }
+]

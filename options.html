@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Price Checker Settings</title></head>
+<body class="options">
+<main>
+  <h1>Price Checker Settings</h1>
+  <form id="settingsForm">
+    <label for="zip">US delivery ZIP code</label>
+    <input id="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required autocomplete="postal-code">
+    <label for="openaiKey">OpenAI API key</label>
+    <input id="openaiKey" type="password" autocomplete="off" spellcheck="false">
+    <button type="submit">Save settings</button>
+    <button id="enable" type="button" class="quiet" hidden>Enable OpenAI access</button>
+  </form>
+  <p id="message" role="status" aria-live="polite"></p>
+  <p class="muted">The extension sends the selected product details and delivery ZIP to OpenAI web search. Searches use your API account and can incur charges. Your key is stored locally in this Chrome profile.</p>
+  <p id="usage" class="muted"></p>
+</main>
+<script type="module" src="/src/options.ts"></script>
+</body>
+</html>

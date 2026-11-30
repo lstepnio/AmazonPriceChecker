@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Price Checker</title></head>
+<body class="popup">
+<main>
+  <header><h1>Price Checker</h1><button id="settings" class="quiet">Settings</button></header>
+  <section id="product" hidden></section>
+  <p id="status" role="status" aria-live="polite">Reading the page…</p>
+  <div id="toolbar" hidden>
+    <label id="retailerFilter" hidden><input id="knownOnly" type="checkbox"> Known retailers only</label>
+    <button id="compareEbay" class="quiet" hidden>Compare prices</button>
+    <button id="refresh" class="quiet">Refresh</button>
+  </div>
+  <section id="results" aria-label="Offers"></section>
+  <footer id="checked" hidden></footer>
+</main>
+<script type="module" src="/src/popup.ts"></script>
+</body>
+</html>
