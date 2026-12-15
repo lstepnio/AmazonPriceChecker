@@ -1,14 +1,47 @@
-# Price Checker 2.1.2
+# Price Checker
 
-Open the extension on a supported US retailer product page to see up to five offers in AI-ranked order. Each offer shows its seller, match, price, and shipping status. Expand it to see the evidence and retailer link. **Known retailers only** filters the shortlist by AI merchant recognition backed by the listing domain. Marketplace sellers can differ from the recognized platform.
+I wanted to know if I could get the same thing for less somewhere else. Turns out the hard part is **the same thing**.
 
-The extension uses one GPT-6.1 Sol Responses request with web search per fresh comparison. The model searches for the selected configuration, compares evidence, and ranks the offers. The extension checks that each offer links to a web-search source, calculates totals in cents, and shows shipping as unknown when the result lacks an explicit rate for your ZIP. Comparison results are cached for 15 minutes.
+In one test, I was looking at a Beelink mini PC with 24 GB of RAM and a 500 GB drive. Search turned up another Beelink with the same storage and only 16 GB of RAM. Price Checker flagged it as a substitute. That's the difference I want to see before I click Buy.
 
-For an eBay offer with unknown shipping, open the listing, open **See details for shipping**, check the ZIP, and click the extension on eBay. The popup reads the retailer's quote for quantity one. Open the eBay link from the Amazon comparison before reading the quote. The saved offer stays in that product and ZIP comparison for 15 minutes, even if a new search omits it. If the same eBay listing returns with a changed item price, it needs a fresh quote. Open other retailers directly for their shipping terms.
+Price Checker is a Chrome extension that compares the item you've selected with up to five offers from other listings. It shows what matches, what changed, who's selling it, and whether there's a shipping quote for your ZIP code.
 
-Your saved OpenAI key and ZIP carry forward from earlier versions. Settings lets you save both and grant OpenAI API access if needed. The selected item details and ZIP go to OpenAI. eBay quote checks read the active tab locally and use no AI credits. Search has a local daily budget of about $5 based on estimated costs and reservations.
+## Try it
+
+With Node.js and npm installed, run these commands from the project root.
+
+```sh
+npm ci
+npm run build
+```
+
+1. Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked**, and select the generated `dist/` folder.
+2. Open **Settings** in Price Checker. Save your OpenAI API key and U.S. ZIP code and grant API access if prompted.
+3. Choose the size, color, or configuration you want on a supported product page. Open the extension. On eBay, choose **Compare prices**.
+4. Expand an offer to check the evidence and open the seller's listing. **Known retailers only** filters by the site. A marketplace listing can still come from a third-party seller.
+
+You can start on Amazon, Best Buy, Target, Walmart, Costco, Home Depot, Lowe's, Newegg, eBay, Dell, or Tractor Supply. Some pages don't expose enough product information to identify the selected item.
+
+## What does “unknown shipping” mean?
+
+It means the search didn't find an explicit rate for your ZIP code. A missing quote never counts as free shipping.
+
+For an eBay offer in an Amazon comparison, follow the offer link, open **See details for shipping**, confirm the ZIP, and click the extension again. It reads the quote for one item directly from the open tab. The quote stays with that product and ZIP for 15 minutes, even if the next search misses the listing. A price change requires a fresh quote. For other retailers, check shipping on the seller's site.
+
+## Search and cost
+
+Each fresh comparison sends the selected product details and ZIP to OpenAI in one GPT-6.1 Sol request with web search. The model ranks the offers. The extension checks each link against the search sources and calculates totals in cents. It caches comparisons for 15 minutes. The local daily budget of about $5 uses estimated costs and reservations. Reading an eBay quote happens locally and uses no AI credits.
+
+[Model pricing](https://developers.openai.com/api/docs/models/gpt-6.1-sol) · [Web search pricing](https://developers.openai.com/api/docs/pricing)
+
+## Build and test
+
+Run `npm test` for the automated checks and `npm run build` to rebuild `dist/`. Click **Reload** on the Chrome extension details page after rebuilding. Your saved key and ZIP carry forward when you update.
 
 ## What the experiments taught us
+
+<details>
+<summary>Product matching, search providers, and why shipping needs its own check</summary>
 
 | Stage | What we observed | Decision for 2.0 |
 | --- | --- | --- |
@@ -21,13 +54,12 @@ Your saved OpenAI key and ZIP carry forward from earlier versions. Settings lets
 
 See [AI comparison experiments](AI-IMPLEMENTATION.md) and [retailer-page audit](RETAILER-VERIFICATION.md) for the historical test details. Their workflow instructions apply to the earlier builds.
 
-## Build and test
-
-Run `npm test` and `npm run build`. The installed unpacked extension loads `dist/`. Use **Reload** on the Chrome extension details page after building. The runtime checks cover API scope and cost controls, source-backed results, ZIP and quantity validation, and Amazon variant selection.
-
-[OpenAI model pricing](https://developers.openai.com/api/docs/models/gpt-6.1-sol) and [web search tool pricing](https://developers.openai.com/api/docs/pricing) apply to live comparisons.
+</details>
 
 ## Version 2.0 verification
+
+<details>
+<summary>Live comparisons and regression tests through version 2.1.2</summary>
 
 The live Beelink check on November 16, 2026 returned a 16 GB / 500 GB substitute at a reported $499 against the selected 24 GB / 500 GB Amazon item at $489. It showed the RAM difference, no exact match, and unknown ZIP shipping. The request cost an estimated $0.103.
 
@@ -40,3 +72,5 @@ Version 2.0.2 uses the same OpenAI request to search by UPC (including zero-padd
 Version 2.1 adds product-page routes for Best Buy, Target, Walmart, Costco, Home Depot, Lowe’s, Newegg, eBay, Dell and Tractor Supply, alongside the Amazon reader. The shared reader requires structured metadata that identifies the displayed product or a URL-matched variant. Use **Compare prices** on eBay to start a search, or open its shipping panel to verify a quote. For other retailers, ZIP-specific shipping is shown only when the search finds it. No new retailer host permissions are required. The live Best Buy check read the $679 Beelink listing and kept the $539 smaller-SSD alternative distinct. Version 2.1.1 uses the larger green dollar-sign icon. All 39 tests passed.
 
 Version 2.1.2 reads the visible selected item and current sale price on Walmart and Target. The four-product live check covered the BIC 10-pack, Lodge 10.25-inch dual-handle pan, Sony WH-1000XM6 in two colors, and Owala 24-ounce Read My Lips bottle. All selected prices were read correctly. All 41 automated tests passed. Direct shipping verification is currently implemented for eBay.
+
+</details>
